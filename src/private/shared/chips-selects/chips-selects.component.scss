@@ -1,0 +1,39 @@
+.chip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 16px;
+
+  transition: all .5s;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  .container-verde {
+    // background-color: #00A73B; // ou o tom de verde desejado
+    border-radius: 9999px;     // totalmente arredondado
+    display: flex;
+    align-items: center;
+    // padding: 4px;
+
+    .input-verde {
+      background-color: transparent;
+      border: none;
+      outline: none;
+      color: #000;
+      font-size: 12px;
+    }
+  }
+
+  .icon {
+    cursor: pointer;
+  }
+  span {
+    font-size: 14px;
+  }
+
+  &:hover {
+    background-color: rgba(197, 200, 185, 0.3);
+  }
+}

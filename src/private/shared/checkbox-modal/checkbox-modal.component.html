@@ -1,0 +1,25 @@
+<main [ngClass]="{'disabled': disabled}">
+  <div [style.border]="border ? 'solid 1px #72796F' : ''" class="input-wrapper" [style.background-color]="background"
+    [style.border-radius]="borderRadios ? '8px' : '4px'"
+    [style.border-color]="control.value ? '#72796F' : error ? '#ff0000' :'#000'"
+    [class.floating]="control.value || isOpenModal" (click)="openModal()">
+    <label [style.background-color]="background" [style.color]="control.value ? '#72796F' : error ? '#ff0000' :'#000'" class="label">{{ label }}</label>
+    <span [style.padding-left]="'16px'" [style.font-size]="'12px'">{{valueOptionSelected.label}}</span>
+    <div class="input">
+      <span class="material-symbols-outlined">{{ icon }}</span>
+    </div>
+
+  </div>
+  @if (isOpenModal && !disabled) {
+  <div class="modal">
+    <div class="content">
+    @for(option of options; track option) {
+      <span class="value" (click)="optionSelect(option)"><tgt-checkbox>{{ option.label }}</tgt-checkbox></span>
+    }
+    </div>
+  </div>
+  }
+  @if(error) {
+  <h6>Campo Obrigatorio</h6>
+  }
+</main>

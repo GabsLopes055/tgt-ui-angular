@@ -1,0 +1,20 @@
+<div class="tempo-aula" [formGroup]="tempoForm">
+  <div class="horas">
+
+    <label>Horas:</label>
+    <select formControlName="horas" (change)="onChange()" [ngClass]="{'com-valor': tempoForm.get('horas')?.value}">
+      @for (h of horas; track h) {
+        <option [value]="h">{{ h }}</option>
+      }
+    </select>
+  </div>
+  <div class="minutos">
+
+    <label>Minutos:</label>
+    <select formControlName="minutos" (change)="onChange()" [ngClass]="{'com-valor': tempoForm.get('minutos')?.value}">
+      @for (m of minutos; track m) {
+        <option [value]="m">{{ m }}</option>
+      }
+    </select>
+  </div>
+</div>

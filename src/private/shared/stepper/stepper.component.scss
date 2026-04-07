@@ -1,0 +1,162 @@
+.desktop {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  // gap: 24px;
+
+  .step {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 8px;
+
+    &.active {
+      cursor: auto;
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.2;
+
+      p {
+        background-color: #FFF;
+        color: #000;
+      }
+    }
+
+    span {
+      font-size: 14px;
+      font-weight: 600;
+
+    }
+
+    p {
+      font-size: 14px;
+      // font-weight: 700;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      background-color: #18E345;
+      color: #000;
+    }
+
+    .inativo {
+      p {
+        background-color: #C2C9BD;
+        color: #000;
+      }
+    }
+  }
+
+  .divider {
+    border-bottom: 1px solid #000;
+    width: 100px;
+
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.2;
+    }
+  }
+}
+
+.mobile {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: start;
+    gap: 12px;
+
+    .info {
+      display: flex;
+      align-items: center;
+      justify-content: start;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: start;
+      gap: 8px;
+      // padding: 12px;
+      border-radius: 8px;
+
+      &.active {
+        cursor: auto;
+      }
+
+      &.disabled {
+        cursor: not-allowed;
+        opacity: 0.2;
+        display: none;
+
+        p {
+          background-color: #FFF;
+          color: #000;
+        }
+      }
+
+      span {
+        font-size: 14px;
+        font-weight: 600;
+
+      }
+
+      // p {
+      //   font-size: 14px;
+      //   // font-weight: 700;
+      //   width: 30px;
+      //   height: 30px;
+      //   display: flex;
+      //   justify-content: center;
+      //   align-items: center;
+      //   border-radius: 50%;
+      //   background-color: #39693B;
+      //   color: #fff;
+      // }
+
+      .inativo {
+        p {
+          background-color: #C2C9BD;
+          color: #000;
+        }
+      }
+    }
+
+    .linha {
+      display: flex;
+      gap: 12px;
+
+      .divider {
+        width: 40px;
+        height: 5px;
+        background-color: #00C648;
+        border-radius: 14px;
+
+        &.disabled {
+          cursor: not-allowed;
+          opacity: 0.2;
+          width: 30px;
+        }
+      }
+    }
+
+
+  }
+}

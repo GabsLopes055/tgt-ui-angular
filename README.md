@@ -1,59 +1,92 @@
-# UiAngular
+# TGT UI - Biblioteca de Componentes Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.23.
+> Biblioteca de componentes reutilizaveis para aplicacoes web, construida com **Angular 19**.
 
-## Development server
+## Visao Geral
 
-To start a local development server, run:
+O **TGT UI** e uma biblioteca de componentes Angular projetada para acelerar o desenvolvimento de interfaces de usuario. Originalmente criada para o projeto **Escolar AI** (sistema de gestao escolar), a biblioteca foi estruturada para ser **reutilizavel em outros projetos**.
 
-```bash
-ng serve
-```
+Ela oferece um conjunto completo de elementos de UI prontos para uso, incluindo:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Formularios**: inputs, selects, checkboxes, radios, toggles, textareas
+- **Layout**: modais, sidebars, dividers
+- **Navegacao**: menu lateral, navbar, tabs
+- **Feedback**: toasts, notificacoes, loaders, chips, steppers
+- **Dados**: tabelas, grids editaveis, paginacao, listas, calendario
+- **Utilitarios**: pipes de formatacao, mascaras, directives de permissao
 
-## Code scaffolding
+## Tecnologias
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Tecnologia           | Versao     |
+| -------------------- | ---------- |
+| Angular              | 19.2.x     |
+| Angular CDK          | 19.2.x     |
+| ngx-mask             | 19.0.x     |
+| RxJS                 | 7.8.x      |
+| TypeScript           | 5.7.x      |
+| SCSS                 | —          |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Scripts Disponiveis
 
 ```bash
-ng build
+# Iniciar servidor de desenvolvimento
+npm run start
+
+# Build de producao
+npm run build
+
+# Build em modo watch (desenvolvimento)
+npm run watch
+
+# Rodar testes unitarios
+npm run test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Estrutura do Projeto
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```
+src/
+  app/
+    landing/            # Landing page do projeto
+    shared/             # Biblioteca de componentes reutilizaveis
+    app.component.ts    # Componente raiz
+    app.config.ts       # Configuracao da aplicacao
+  private/
+    shared/
+      DOCUMENTACAO.md   # Documentacao detalhada da shared library
+  assets/               # Recursos estaticos
+  styles.scss           # Estilos globais
+  index.html            # HTML base
 ```
 
-## Running end-to-end tests
+## Documentacao Detalhada
 
-For end-to-end (e2e) testing, run:
+A referencia completa de todos os componentes, servicos, pipes, diretivas e utilitarios esta em:
 
-```bash
-ng e2e
-```
+[src/private/shared/DOCUMENTACAO.md](src/private/shared/DOCUMENTACAO.md)
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Lá voce encontra:
 
-## Additional Resources
+- Todos os componentes com exemplos, inputs e outputs
+- Servicos (Modal, Toast, Loader, Sidebar, Auth, etc.)
+- Pipes de formatacao (CPF/CNPJ, CEP, telefone, etc.)
+- Diretivas (tooltip, roles/permissao)
+- Utilitarios (mascaras, device detection)
+- Como reutilizar a shared em outro projeto
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Como Reutilizar em Outro Projeto
+
+1. **Copie a pasta `shared/`** para o novo projeto Angular
+2. **Instale as dependencias:**
+   ```bash
+   npm install @angular/cdk ngx-mask
+   ```
+3. **Configure `app.config.ts`:**
+   ```ts
+   import { provideEnvironmentNgxMask } from 'ngx-mask';
+   export const appConfig: ApplicationConfig = {
+     providers: [provideEnvironmentNgxMask(), /* demais providers */],
+   };
+   ```
+4. **Adapte servicos especificos** (`UserService`, `MenuService`) ao contexto do novo projeto
+5. **Ajuste o interceptor de autenticacao** com sua estrategia de token

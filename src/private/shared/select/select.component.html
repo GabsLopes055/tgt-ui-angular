@@ -1,0 +1,55 @@
+<main #selectRef (keydown)="onKeyDown($event)">
+  <div [style.opacity]="disabled ? 0.5 : 1"
+       [style.border]="border ? '' : 'none'"
+       class="input-wrapper"
+       [style.height]="height"
+       [style.border-radius]="borderRadios ? '8px' : '4px'"
+       [style.border-color]="borderColor"
+       [class.floating]="hasValue || isOpenModal"
+       (click)="openModal()">
+    <label [style.color]="labelColor" class="label">{{ label }}</label>
+    <span class="display-value">{{ displayValue }}</span>
+    <div class="arrow-icon" [class.open]="isOpenModal">
+      <span class="material-symbols-outlined">{{ icon }}</span>
+    </div>
+  </div>
+
+  @if (isOpenModal) {
+  <div class="dropdown-overlay"
+       (click)="closeDropdown()"
+       [style.top.px]="dropdownTop"
+       [style.left.px]="dropdownLeft"
+       [style.width.px]="dropdownWidth">
+    <div class="dropdown" [class.with-search]="search" (click)="$event.stopPropagation()">
+
+      @if (search) {
+      <input type="text"
+             class="search-input"
+             placeholder="Buscar..."
+             [(ngModel)]="searchTerm"
+             (click)="$event.stopPropagation()" />
+      }
+
+      <div class="options-list">
+        @if (filteredOptions.length > 0) {
+          @for (option of filteredOptions; track option.value; let i = $index) {
+          <span class="option"
+                [class.focused]="i === focusedIndex"
+                [class.selected]="option.value === control.value"
+                (click)="optionSelect(option)">
+            {{ option.label }}
+          </span>
+          }
+        } @else {
+          <span class="empty-message">Nenhuma informacao encontrada</span>
+        }
+      </div>
+
+    </div>
+  </div>
+  }
+
+  @if (error) {
+  <div class="error-text">Campo Obrigatorio</div>
+  }
+</main>

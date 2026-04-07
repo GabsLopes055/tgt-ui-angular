@@ -1,0 +1,82 @@
+@import "../../../assets/styles/colors.scss";
+
+main {
+  width: 100%;
+  position: relative;
+  background-color: #f1f5f9;
+  height: 56px;
+  border-radius: 8px;
+
+  .input-wrapper {
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    border: 1px solid #000;
+
+    .label {
+      padding: 0 14px;
+      font-size: 14px;
+      color: #64748b;
+      transition: all 0.2s;
+    }
+
+    &.floating .label {
+      top: -8px;
+      left: 14px;
+      font-size: 11px;
+      color: #00A73B;
+      background-color: #f1f5f9;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .input {
+      padding: 0 12px;
+      display: flex;
+
+      .material-symbols-outlined {
+        font-size: 22px;
+        color: #64748b;
+      }
+    }
+  }
+
+  .modal {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 8px;
+    position: absolute;
+    margin-top: 6px;
+    animation: initModal 0.2s;
+    z-index: 9999999;
+    width: calc(100% - 16px);
+    left: 8px;
+
+    .content {
+      max-height: 200px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .value {
+        padding: 10px 14px;
+        border-radius: 6px;
+        transition: background 0.15s;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .value:hover {
+        background-color: #e8f5ee;
+        color: #00A73B;
+      }
+    }
+  }
+}

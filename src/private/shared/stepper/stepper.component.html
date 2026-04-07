@@ -1,0 +1,68 @@
+<main class="desktop">
+  @for (step of steps; track $index) {
+  @if ($index < steps.length && $index> 0) {
+    <p class="divider" [ngClass]="step.active ? '' : 'disabled'"></p>
+    }
+    <div class="step" [ngClass]="step.active ? 'active' : 'disabled'">
+      @if (step.active) {
+      @if ($index + 1 < steps.length && steps[$index + 1].active) { <p>
+        <span class="material-symbols-outlined">
+          done_all
+        </span>
+        </p>
+        } @else {
+        <p>{{$index + 1}}</p>
+        }
+        } @else {
+        <div class="inativo">
+
+          <p>{{$index + 1}}</p>
+        </div>
+        }
+        <span>{{step.label}}</span>
+    </div>
+    }
+</main>
+
+<div class="mobile">
+
+  <div class="info">
+    @for (step of steps; track $index) {
+      @if(step.active) {
+        {{ step.label }}
+      }
+    }
+  </div>
+  <div class="linha">
+    @for (step of steps; track $index) {
+    <p class="divider" [ngClass]="step.active ? '' : 'disabled'"></p>
+    }
+  </div>
+  <!-- <div class="step">
+        @if(step.active) {
+        {{step.label}}
+        }
+      </div> -->
+  <!-- @if ($index < steps.length && $index > 0) {} -->
+  <!-- <div class="step" [ngClass]="step.active ? 'active' : 'disabled'"> -->
+  <!-- @if (step.active) {
+        @if ($index + 1 < steps.length && steps[$index + 1].active) {
+          <p>
+            <span class="material-symbols-outlined">
+              done_all
+            </span>
+          </p>
+        } @else {
+          <p>{{$index + 1}}</p>
+        }
+      } @else {
+        <div class="inativo">
+
+          <p>{{$index + 1}}</p>
+        </div>
+      } -->
+  <!-- <span>{{step.label}}</span> -->
+  <!-- </div> -->
+
+
+</div>

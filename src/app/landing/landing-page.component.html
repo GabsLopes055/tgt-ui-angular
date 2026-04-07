@@ -1,0 +1,2520 @@
+<div class="landing">
+
+  <!-- ===== HEADER ===== -->
+  <header class="landing-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-icon">
+          <span class="material-symbols-outlined">dashboard</span>
+        </span>
+        <span class="brand-name">tgt-ui</span>
+        <span class="brand-version">v0.0.1</span>
+      </div>
+
+      <div class="header-profile">
+        <span class="avatar">T</span>
+        <span class="profile-name">Showcase</span>
+        <span class="material-symbols-outlined arrow-icon">expand_more</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="landing-body">
+    <!-- ===== SIDEBAR NAV ===== -->
+    <aside class="landing-sidenav">
+      <nav>
+        <ul class="items">
+          <li class="item" *ngFor="let tab of tabs" [ngClass]="{selected: activeTab === tab.id}"
+            (click)="activeTab = tab.id">
+            <a>
+              <span class="material-symbols-outlined">{{ getMaterialIcon(tab.id) }}</span>
+              <div class="item-description">{{ tab.label }}</div>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="landing-content">
+
+      <!-- ============================================ -->
+      <!-- HERO SECTION -->
+      <!-- ============================================ -->
+      <section class="hero" *ngIf="activeTab === 'buttons'">
+        <h1>tgt-ui</h1>
+        <p class="hero-sub">
+          Biblioteca de componentes Angular para interfaces modernas.
+          Componentes standalone, reutilizaveis e customizaveis.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Componentes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">7</span>
+            <span class="stat-label">Pipes</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Diretiva</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">15+</span>
+            <span class="stat-label">Servicos</span>
+          </div>
+        </div>
+
+        <div class="hero-quickstart">
+          <h3>Quickstart</h3>
+          <code>
+            npm install ngx-mask &#64;angular/cdk<br>
+            # importe os componentes standalone no seu modulo
+          </code>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- BUTTONS -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'buttons'">
+        <div class="section-header">
+          <h2>Buttons</h2>
+          <p>
+            Botao com variante de estilo, icone, cores e estados. Todos os botoes suportam icone Material,
+            variantes solid (<code>field</code>, padrao) e outline (<code>outline</code>),
+            tamanhos <code>small</code> / <code>middle</code>, e 6 cores disponiveis.
+          </p>
+        </div>
+
+        <!-- 1. Todas as Cores -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>color</code> — Todas as variantes de cor
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Disponivel: <code>primary</code>, <code>secundary</code>, <code>warning</code>,
+              <code>success</code>, <code>error</code>, <code>stage</code></span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button icon="save" color="primary">Salvar</tgt-button>
+            <tgt-button icon="check_circle" color="success">Sucesso</tgt-button>
+            <tgt-button icon="warning" color="warning">Atenção</tgt-button>
+            <tgt-button icon="info" color="stage">Informação</tgt-button>
+            <tgt-button icon="delete" color="error">Excluir</tgt-button>
+          </div>
+        </div>
+
+        <!-- 2. Field (solid) vs Outline -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>fieldButton</code> — Solid vs Outline
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note"><code>'field'</code> = fundo solido (padrao) | <code>'outline'</code> = fundo
+              transparente com borda</span>
+          </div>
+          <div class="demo-canvas">
+            <!-- Field (solid) -->
+            <tgt-button icon="check" color="primary" fieldButton="field">Field Primary</tgt-button>
+            <tgt-button icon="close" color="error" fieldButton="field">Field Error</tgt-button>
+            <span class="demo-separator"></span>
+            <!-- Outline -->
+            <tgt-button icon="arrow_back" fieldButton="outline" color="primary">Outline Primary</tgt-button>
+            <tgt-button icon="delete" fieldButton="outline" color="error">Outline Error</tgt-button>
+            <tgt-button icon="edit" fieldButton="outline">Outline Default</tgt-button>
+          </div>
+        </div>
+
+        <!-- 3. Tamanhos -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>size</code> — Tamanhos
+          </div>
+          <div class="demo-canvas">
+            <tgt-button icon="add" size="small" color="primary">Small Button</tgt-button>
+            <tgt-button icon="save" size="middle" color="primary">Middle Button (Padrao)</tgt-button>
+          </div>
+        </div>
+
+        <!-- 4. Posicao do icone -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>iconPosition</code> — Posicao do icone
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note"><code>'left'</code> (padrao) ou <code>'right'</code></span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button icon="arrow_back" iconPosition="left" color="primary">Voltar</tgt-button>
+            <tgt-button icon="arrow_forward" iconPosition="right" color="primary">Proximo</tgt-button>
+            <tgt-button icon="delete" iconPosition="left" color="error">Esquerda</tgt-button>
+            <tgt-button icon="send" iconPosition="right" color="primary">Direita</tgt-button>
+          </div>
+        </div>
+
+        <!-- 5. Disabled -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>disabled</code> — Estado desabilitado
+          </div>
+          <div class="demo-canvas">
+            <tgt-button icon="send" color="primary">Normal</tgt-button>
+            <tgt-button icon="send" [disabled]="true" color="primary">Disabled (opacidade)</tgt-button>
+            <tgt-button icon="delete" color="error">Normal</tgt-button>
+            <tgt-button icon="delete" [disabled]="true" color="error">Disabled</tgt-button>
+            <tgt-button icon="edit" fieldButton="outline">Normal</tgt-button>
+            <tgt-button icon="edit" [disabled]="true" fieldButton="outline">Disabled</tgt-button>
+          </div>
+        </div>
+
+        <!-- 6. Sem icone -->
+        <div class="demo-box">
+          <div class="demo-title">
+            Apenas texto (sem icone)
+          </div>
+          <div class="demo-canvas">
+            <tgt-button color="primary">Botao Sem Icone</tgt-button>
+            <tgt-button color="error">Cancelar</tgt-button>
+            <tgt-button fieldButton="outline" color="primary">Continuar</tgt-button>
+          </div>
+        </div>
+
+        <!-- 7. Cenario real: Formulario de cadastro -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Acoes de formulario</div>
+          <div class="demo-canvas demo-form demo-form-actions">
+            <div class="form-actions">
+              <tgt-button icon="close" fieldButton="outline" color="error">Cancelar</tgt-button>
+              <tgt-button icon="save" color="primary" [type]="'submit'">Salvar Cadastro</tgt-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Cenario real: Lista de acoes -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Lista de acoes</div>
+          <div class="demo-canvas demo-form demo-form-actions">
+            <div class="form-actions">
+              <tgt-button icon="edit" size="small" fieldButton="outline">Editar</tgt-button>
+              <tgt-button icon="content_copy" size="small" fieldButton="outline" color="primary">Duplicar</tgt-button>
+              <tgt-button icon="delete" size="small" color="error">Excluir</tgt-button>
+              <tgt-button icon="visibility" size="small" color="primary">Visualizar</tgt-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- API -->
+        <div class="api-section">
+          <h3>tgt-button API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of buttonApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-block">
+          <h3>Exemplo de codigo</h3>
+          <pre><code>&lt;!-- Botao solid com icone --&gt;
+&lt;tgt-button icon="save" color="primary"&gt;Salvar&lt;/tgt-button&gt;
+
+&lt;!-- Botao outline com icone a direita --&gt;
+&lt;tgt-button
+  icon="arrow_forward"
+  [iconPosition]="'right'"
+  [fieldButton]="'outline'"
+  color="primary"&gt;
+  Proximo
+&lt;/tgt-button&gt;
+
+&lt;!-- Botao desabilitado --&gt;
+&lt;tgt-button icon="send" [disabled]="true"&gt;Enviar&lt;/tgt-button&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- INPUTS -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'inputs'">
+        <div class="section-header">
+          <h2>Inputs</h2>
+          <p>
+            Componentes de entrada de dados: texto, icone, senha, textarea e view-only.
+            Todos com suporte a mascaras via <code>ngx-mask</code> e <code>FormControl</code> reativo.
+          </p>
+        </div>
+
+        <!-- ==================== tgt-input ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-icon</code> — Input basico
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Campo de texto simples com <code>FormControl</code> e label animado. Suporta
+              mascara, data e readonly.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-icon [border_radios]="true" [border]="true" [control]="inputControl" label="Nome completo"
+              placeholder="Digite seu nome">
+            </tgt-input-icon>
+            <tgt-input-icon [border_radios]="true" [border]="true" [control]="emailControl" label="Email institucional"
+              placeholder="E-mail" type="text">
+            </tgt-input-icon>
+            <tgt-input-icon [border_radios]="true" [border]="true" [control]="inputControlCep" label="CEP com mascara"
+              placeholder="CEP" mask="00000-000">
+            </tgt-input-icon>
+          </div>
+        </div>
+
+        <!-- tgt-input com data -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-icon</code> — Tipo date e readonly
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-icon [type]="'datetime-local'" [border_radios]="true" [border]="true" [control]="dateControl"
+              label="Data de nascimento" type="date">
+            </tgt-input-icon>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-input-icon ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-icon</code> — Input com icone
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Icone lateral, botao de limpar, estado de erro visual e bordas arredondadas. Ideal
+              para busca e campos com identificacao visual.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-icon [border_radios]="true" [border]="true" [control]="inputIconControl" icon="search"
+              iconPosition="left" placeholder="Buscar aluno, materia, turma...">
+            </tgt-input-icon>
+            <tgt-input-icon [control]="inputIconControl2" icon="person" iconPosition="left"
+              placeholder="Nome do usuario" [border_radios]="true" [border]="true">
+            </tgt-input-icon>
+            <tgt-input-icon [control]="inputIconErrorControl" icon="email" iconPosition="left"
+              placeholder="Email invalido" [error]="true" [border_radios]="true" [border]="true">
+            </tgt-input-icon>
+            <tgt-input-icon [control]="cpfIconControl" icon="badge" placeholder="CPF" mask="000.000.000-00"
+              [border_radios]="true" [border]="true">
+            </tgt-input-icon>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-input-password ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-password</code> — Input de senha
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Toggle de visibilidade (olho aberto/fechado). Alterna entre <code>password</code> e
+              <code>text</code> ao clicar no icone.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-password
+              [error]="form.controls.password.value === '' ? camposObrigatoriosDadosCadastrais : false"
+              [control]="this.form.controls.password" placeholder="Senha" [type]="'password'"></tgt-input-password>
+            <tgt-input-password [error]="confirmacaoSenha.value === '' ? camposObrigatoriosDadosCadastrais : false"
+              [control]="this.confirmacaoSenha" placeholder="Confirmar senha" [type]="'password'"
+              icon=""></tgt-input-password>
+
+
+            <div class="footer">
+              <div class="forgot">
+                <div class="section">
+                  <span class="info-label">A senha deve conter:</span>
+                  <div class="info-detail">
+                    @if(form.controls.password.value == null) {
+                    <span class="material-symbols-outlined icone">do_not_disturb_on</span>
+                    } @else if(this.form.controls.password.value['length'] >= 8) {
+
+                    <span class="material-symbols-outlined icone" [style.color]="'#3CCF17'">check_circle</span>
+                    } @else {
+
+                    <span class="material-symbols-outlined icone" [style.color]="'#FA077C'">cancel</span>
+                    }
+                    <p>Pelo menos 8 caracteres;</p>
+                  </div>
+                  <div class="info-detail">
+                    @if(this.form.controls.password.value == null && haveUppercaseAndLowwercase == false) {
+                    <span class="material-symbols-outlined icone">do_not_disturb_on</span>
+                    } @else if(haveUppercaseAndLowwercase) {
+                    <span class="material-symbols-outlined icone" [style.color]="'#3CCF17'">check_circle</span>
+                    } @else {
+                    <span class="material-symbols-outlined icone" [style.color]="'#FA077C'">cancel</span>
+                    }
+                    <p>Letras maiúsculas e minúsculas;</p>
+                  </div>
+                  <div class="info-detail">
+                    @if(this.form.controls.password.value == null && contentNumbers == false) {
+                    <span class="material-symbols-outlined icone">do_not_disturb_on</span>
+                    } @else if(contentNumbers) {
+                    <span class="material-symbols-outlined icone" [style.color]="'#3CCF17'">check_circle</span>
+                    } @else {
+                    <span class="material-symbols-outlined icone" [style.color]="'#FA077C'">cancel</span>
+                    }
+                    <p>Números;</p>
+                  </div>
+                  <div class="info-detail">
+                    @if(this.form.controls.password.value == null && specialChars == false) {
+                    <span class="material-symbols-outlined icone">do_not_disturb_on</span>
+                    } @else if(specialChars) {
+                    <span class="material-symbols-outlined icone" [style.color]="'#3CCF17'">check_circle</span>
+                    } @else {
+                    <span class="material-symbols-outlined icone" [style.color]="'#FA077C'">cancel</span>
+                    }
+
+                    <p>Caracteres especiais.</p>
+                  </div>
+                </div>
+
+              </div>
+              <tgt-button type="button" [color]="'primary'" icon="add" size="small" iconPosition="left"
+                (click)="cadastrar()">Criar conta
+              </tgt-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-textarea ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-textarea</code> — Area de texto
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Campo de texto multi-linha com label animado. Configure <code>linhas</code> para
+              altura, suporte a mascara.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-textarea [control]="textareaControl" label="Observacao"
+              placeholder="Escreva uma observacao sobre o aluno..." [linhas]="4">
+            </tgt-textarea>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-input-view ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-view</code> — Campo somente leitura (view)
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Exibe dados formatados sem permitir edicao. Ideal para detalhes e resumos.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-view label="CPF do aluno" [value]="inputViewValue" mask="000.000.000-00">
+            </tgt-input-view>
+            <tgt-input-view label="CEP cadastrado" value="01001000" mask="00000-000">
+            </tgt-input-view>
+          </div>
+        </div>
+
+        <!-- ==================== CENARIO REAL ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Cadastro de aluno</div>
+          <div class="demo-form" style="padding: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <tgt-input-icon [icon]="'person'" [border_radios]="true" [border]="true" [control]="demoFormName"
+                label="Nome completo" placeholder="Nome do aluno">
+              </tgt-input-icon>
+              <tgt-input-icon [border_radios]="true" [border]="true" [control]="demoFormEmail" icon="email"
+                iconPosition="left" placeholder="Email do responsavel">
+              </tgt-input-icon>
+              <tgt-input-icon [border_radios]="true" icon="mfg_nest_yale_lock" [border]="true" [control]="demoFormCpf"
+                label="CPF" placeholder="CPF" mask="000.000.000-00">
+              </tgt-input-icon>
+              <tgt-input-icon [border_radios]="true" [border]="true" [type]="'datetime-local'" [control]="demoFormBirth"
+                label="Data de nascimento" type="date">
+              </tgt-input-icon>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <tgt-input-icon [border_radios]="true" [border]="true" [control]="demoFormSearch" icon="search"
+                iconPosition="left" placeholder="Escola ou instituicao" style="margin-top: 16px;">
+              </tgt-input-icon>
+              <tgt-input-password [control]="demoFormPass" placeholder="Senha de acesso" [type]="'password'"
+                style="margin-top: 16px;">
+              </tgt-input-password>
+            </div>
+            <div class="form-actions" style="margin-top: 16px;">
+              <tgt-button icon="close" fieldButton="outline" color="error">Cancelar</tgt-button>
+              <tgt-button (click)="cadastrarAluno()" [fieldButton]="'field'" icon="person_add" color="primary">Cadastrar
+                Aluno</tgt-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== API Tables ==================== -->
+        <div class="api-section">
+          <h3>tgt-input API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of inputApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-input-icon API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of inputIconApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-input-password API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of inputPasswordApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-textarea API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of textareaApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Code blocks -->
+        <div class="code-block">
+          <h3>Exemplo de codigo</h3>
+          <pre><code>&lt;!-- Input basico com mascara CPF --&gt;
+&lt;tgt-input
+  [control]="cpfControl"
+  label="CPF"
+  placeholder="000.000.000-00"
+  mask="000.000.000-00"&gt;
+&lt;/tgt-input&gt;
+
+&lt;!-- Input com icone de busca --&gt;
+&lt;tgt-input-icon
+  [control]="buscaControl"
+  icon="search"
+  iconPosition="left"
+  placeholder="Buscar..."&gt;
+&lt;/tgt-input-icon&gt;
+
+&lt;!-- Input de senha com toggle --&gt;
+&lt;tgt-input-password
+  [control]="senhaControl"
+  [type]="'password'"
+  placeholder="Digite sua senha"&gt;
+&lt;/tgt-input-password&gt;</code></pre>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- SELECTION -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'selection'">
+        <div class="section-header">
+          <h2>Selection</h2>
+          <p>
+            Componentes de selecao: select dropdown, checkbox, radio, toggle e avaliacao por estrelas.
+            Todos com suporte a <code>FormControl</code> reativo.
+          </p>
+        </div>
+
+        <!-- ==================== tgt-select ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-select</code> — Dropdown seletor
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Dropdown com <code>options</code>, label flutuante e bordas arredondadas. Emite o
+              valor e o objeto da opcao selecionada.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-select label="Selecione uma materia" [options]="selectOptions" [control]="selectControl"
+              (changeValue)="selectedValue = $event" (changeOption)="changedOptionValue = $event">
+            </tgt-select>
+            <p class="demo-output" *ngIf="selectedValue !== null && selectedValue !== undefined">
+              Valor selecionado: <strong>{{ selectedValue }}</strong>
+            </p>
+            <p class="demo-output" *ngIf="changedOptionValue">
+              Opcao: <strong>{{ changedOptionValue.label }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- tgt-select sizes -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-select</code> — Tamanhos e estado de erro
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-select label="Tamanho middle (padrao)" [options]="selectOptions" size="middle"
+              [control]="selectSizeMiddle">
+            </tgt-select>
+            <tgt-select label="Tamanho small" [options]="selectOptions" size="small" [control]="selectSizeSmall">
+            </tgt-select>
+            <tgt-select label="Campo obrigatorio" [options]="selectOptions" [error]="true" [control]="selectError">
+            </tgt-select>
+            <tgt-select label="Desabilitado" [options]="selectOptions" [disabled]="true" [control]="selectDisabled">
+            </tgt-select>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-select-color ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-select-color</code> — Seletor de cores
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Seletor visual de cores pre-definidas. Retorna o codigo hex da cor
+              selecionada.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-select-color label="Selecionar cor" [control]="selectColorControl">
+            </tgt-select-color>
+            <p class="demo-output" *ngIf="selectColorControl.value">
+              Cor selecionada: <strong>{{ selectColorControl.value }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-checkbox ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-checkbox</code> — Checkbox
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Checkbox com two-way binding <code>[(checked)]</code> ou via
+              <code>FormControl</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <div class="demo-row">
+              <tgt-checkbox [(checked)]="checkbox1" [control]="checkboxControl"></tgt-checkbox>
+              <span>Aceito os termos: <strong>{{ checkbox1 }}</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-checkbox group -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-checkbox</code> — Grupo de opcoes
+          </div>
+          <div class="demo-canvas">
+            <div class="demo-row">
+              <tgt-checkbox [(checked)]="checkNotif1"></tgt-checkbox>
+              <span>Receber notificacoes por email</span>
+            </div>
+            <div class="demo-row">
+              <tgt-checkbox [(checked)]="checkNotif2"></tgt-checkbox>
+              <span>Receber notificacoes por SMS</span>
+            </div>
+            <div class="demo-row">
+              <tgt-checkbox [(checked)]="checkNotif3"></tgt-checkbox>
+              <span>Receber notificacoes push</span>
+            </div>
+            <p class="demo-output">
+              Email: <strong>{{ checkNotif1 }}</strong> | SMS: <strong>{{ checkNotif2 }}</strong> | Push: <strong>{{
+                checkNotif3 }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-radio ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-radio</code> — Radio button (selecao exclusiva)
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Radios compartilham o mesmo <code>FormControl</code>. O valor do radio selecionado e
+              emitido via <code>valueChange</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <div style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+              <div>
+                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 13px;">Tipo de pessoa:</p>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="radioControl1" [value]="'fisica'"
+                    (valueChange)="radioValue1 = $event"></tgt-radio>
+                  <label>Pessoa Fisica</label>
+                </div>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="radioControl1" [value]="'juridica'"
+                    (valueChange)="radioValue1 = $event"></tgt-radio>
+                  <label>Pessoa Juridica</label>
+                </div>
+                <p class="demo-output" *ngIf="radioValue1">
+                  Selecionado: <strong>{{ radioValue1 }}</strong>
+                </p>
+              </div>
+              <div style="border-top: 1px solid #e2e8f0; padding-top: 16px;">
+                <p style="margin: 0 0 8px 0; color: #64748b; font-size: 13px;">Turno:</p>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="radioControl2" [value]="'manha'"></tgt-radio>
+                  <label>Manha</label>
+                </div>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="radioControl2" [value]="'tarde'"></tgt-radio>
+                  <label>Tarde</label>
+                </div>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="radioControl2" [value]="'noite'"></tgt-radio>
+                  <label>Noite</label>
+                </div>
+                <p class="demo-output" *ngIf="radioControl2.value">
+                  Turno: <strong>{{ radioControl2.value }}</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-toggle ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-toggle</code> — Toggle switch
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Botao de alternar com suporte a icone e label. Emite <code>changeToggle</code> ao
+              alterar.</span>
+          </div>
+          <div class="demo-canvas">
+            <div class="demo-row">
+              <tgt-toggle [control]="toggleControl1" [isChecked]="toggleChecked1" label="Ativo"
+                (changeToggle)="toggleChecked1 = $event">
+              </tgt-toggle>
+              <span>Estado: <strong>{{ toggleChecked1 ? 'ON' : 'OFF' }}</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-toggle com icones -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-toggle</code> — Com icone e desabilitado
+          </div>
+          <div class="demo-canvas">
+            <div class="demo-row">
+              <tgt-toggle [control]="toggleControl2" icon="notifications" label="Notificacoes"></tgt-toggle>
+            </div>
+            <div class="demo-row">
+              <tgt-toggle [control]="toggleControl3" [disabled]="true" label="Desabilitado"></tgt-toggle>
+            </div>
+            <div class="demo-row">
+              <tgt-toggle [control]="toggleControl4" icon="dark_mode" label="Modo escuro"></tgt-toggle>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-avaliacao-stars ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-avaliacao-stars</code> — Avaliacao por estrelas
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Avaliacao de 1 a 5 estrelas via <code>FormControl</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-avaliacao-stars [control]="starsControl">
+            </tgt-avaliacao-stars>
+            <p class="demo-output" *ngIf="starsControl.value">
+              Nota: <strong>{{ starsControl.value }} / 5</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-registrar-tempo ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-registrar-tempo</code> — Seletor de tempo
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Registro de horas e minutos. Configure via <code>horasInput</code> e
+              <code>minutosInput</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-registrar-tempo [horasInput]="'02'" [minutosInput]="'30'">
+            </tgt-registrar-tempo>
+            <div class="demo-separator"></div>
+            <tgt-registrar-tempo [horasInput]="'00'" [minutosInput]="'00'">
+            </tgt-registrar-tempo>
+          </div>
+        </div>
+
+        <!-- ==================== CENARIO REAL ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Cadastro de preferencias</div>
+          <div class="demo-form" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <tgt-select label="Materia favorita" [options]="selectOptions" [control]="prefSubject"></tgt-select>
+            <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+              <div>
+                <p style="margin: 0 0 8px 0; font-size: 13px; color: #64748b;">Turno preferido:</p>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="prefShift" [value]="'manha'"></tgt-radio>
+                  <label>Manha</label>
+                </div>
+                <div class="demo-row" style="gap: 16px;">
+                  <tgt-radio [control]="prefShift" [value]="'tarde'"></tgt-radio>
+                  <label>Tarde</label>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div class="demo-row">
+                  <tgt-checkbox [(checked)]="prefEmail"></tgt-checkbox>
+                  <span>Receber por email</span>
+                </div>
+                <div class="demo-row">
+                  <tgt-checkbox [(checked)]="prefSms"></tgt-checkbox>
+                  <span>Receber por SMS</span>
+                </div>
+                <div class="demo-row">
+                  <tgt-toggle [control]="prefToggle" label="Notificacoes push"></tgt-toggle>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <tgt-button icon="close" fieldButton="outline" color="error">Cancelar</tgt-button>
+              <tgt-button icon="save" color="primary" [type]="'submit'" (click)="cadastrarAluno()">Salvar
+                Preferencias</tgt-button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== API Tables ==================== -->
+        <div class="api-section">
+          <h3>tgt-select API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of selectApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Outputs</h4>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Output</th>
+                <th>Tipo</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of selectApiOut">
+                <td><code>{{ o.name }}</code></td>
+                <td><code>{{ o.type }}</code></td>
+                <td>{{ o.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-checkbox API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of checkboxApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Outputs</h4>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Output</th>
+                <th>Tipo</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of checkboxApiOut">
+                <td><code>{{ o.name }}</code></td>
+                <td><code>{{ o.type }}</code></td>
+                <td>{{ o.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-radio API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of radioApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-toggle API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of toggleApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- FEEDBACK -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'feedback'">
+        <div class="section-header">
+          <h2>Feedback & Status</h2>
+          <p>
+            Chips, chips avancados com cores e modo outline, steppers, paginadores e divisores para feedback visual e
+            navegacao de dados.
+          </p>
+        </div>
+
+        <!-- ==================== tgt-chips ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-chips</code> — Chip simples
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Chip clicavel com estado <code>select</code>. Emite <code>chipClicked</code> ao
+              clicar.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-chips [label]="'Selecionado'" [select]="true" (chipClicked)="chipClickedLabel = $event"></tgt-chips>
+            <tgt-chips [label]="'Nao selecionado'" [select]="false"
+              (chipClicked)="chipClickedLabel = $event"></tgt-chips>
+          </div>
+        </div>
+
+        <!-- chips-selects -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>chips-selects</code> — Chip avancado com cores e outline
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Variantes de cor (<code>primary</code>, <code>warning</code>, <code>success</code>,
+              <code>error</code>, <code>info</code>, <code>default</code>) e modo <code>outline</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <chips-selects [label]="'Primary'" color="primary" [control]="chipsSelectControl"
+              (clicked)="chipClickedLabel = $event">
+            </chips-selects>
+            <chips-selects [label]="'Warning'" color="warning" [control]="chipsSelectControl">
+            </chips-selects>
+            <chips-selects [label]="'Success'" color="success" [control]="chipsSelectControl">
+            </chips-selects>
+            <chips-selects [label]="'Error'" color="error" [control]="chipsSelectControl">
+            </chips-selects>
+            <chips-selects [label]="'Info'" color="info" [control]="chipsSelectControl">
+            </chips-selects>
+          </div>
+        </div>
+
+        <!-- chips-selects outline -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>chips-selects</code> — Modo Outline
+          </div>
+          <div class="demo-canvas">
+            <chips-selects [label]="'Outline Primary'" color="primary" [mode]="'outline'"
+              [control]="chipsSelectOutlineControl">
+            </chips-selects>
+            <chips-selects [label]="'Outline Warning'" color="warning" [mode]="'outline'"
+              [control]="chipsSelectOutlineControl">
+            </chips-selects>
+            <chips-selects [label]="'Outline Success'" color="success" [mode]="'outline'"
+              [control]="chipsSelectOutlineControl">
+            </chips-selects>
+            <chips-selects [label]="'Outline Error'" color="error" [mode]="'outline'"
+              [control]="chipsSelectOutlineControl">
+            </chips-selects>
+            <chips-selects [label]="'Outline Info'" color="info" [mode]="'outline'"
+              [control]="chipsSelectOutlineControl">
+            </chips-selects>
+          </div>
+        </div>
+
+        <!-- tgt-chips com edit -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>chips-selects</code> — Chip editavel
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Use <code>edit="true"</code> para permitir renovacao do texto.</span>
+          </div>
+          <div class="demo-canvas">
+            <chips-selects [label]="'Tag editavel'" color="primary" [edit]="true" [control]="chipsEditControl"
+              (clicked)="chipClickedLabel = $event">
+            </chips-selects>
+            <chips-selects [label]="'Normal'" color="success" [edit]="false" [control]="chipsEditControl">
+            </chips-selects>
+          </div>
+        </div>
+
+        <!-- tgt-status-circle -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-status-circle</code> — Indicador de status
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Circulo de status: <code>status="true"</code> (ativo) ou <code>status="false"</code>
+              (cancelado).</span>
+          </div>
+          <div class="demo-canvas">
+            <div class="demo-row">
+              <tgt-status-circle [status]="true"></tgt-status-circle>
+              <span>Ativo</span>
+            </div>
+            <div class="demo-separator"></div>
+            <div class="demo-row">
+              <tgt-status-circle [status]="false"></tgt-status-circle>
+              <span>Cancelado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-stepper -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-stepper</code> — Indicador de passos
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Lista de passos com estado ativo. Emite <code>emitStep</code> ao clicar.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-stepper [steps]="stepperDemo" (emitStep)="onStepperChange($event)">
+            </tgt-stepper>
+            <p class="demo-output" *ngIf="lastStepClicked">
+              Passo clicado: <strong>{{ lastStepClicked.label }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- tgt-stepper variantes -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-stepper</code> — Em diferentes etapas
+          </div>
+          <div class="demo-canvas" style="flex-direction: column; gap: 24px;">
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Etapa 1 de 4 (Cadastro)</p>
+              <tgt-stepper [steps]="stepperStep1">
+              </tgt-stepper>
+            </div>
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Etapa 2 de 4 (Revisao)</p>
+              <tgt-stepper [steps]="stepperStep2">
+              </tgt-stepper>
+            </div>
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Etapa 3 de 4 (Confirmacao)</p>
+              <tgt-stepper [steps]="stepperStep3">
+              </tgt-stepper>
+            </div>
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Etapa 4 de 4 (Concluido)</p>
+              <tgt-stepper [steps]="stepperStep4">
+              </tgt-stepper>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-paginator -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-paginator</code> — Paginacao
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Configure <code>totalItems</code> e <code>pageSize</code> para gerar as
+              paginas.</span>
+          </div>
+          <div class="demo-canvas" style="flex-direction: column; gap: 24px;">
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">10 itens / 5 por pagina:</p>
+              <tgt-paginator [totalItems]="10" [pageSize]="5" [currentPage]="pag1" (changePage)="pag1 = $event">
+              </tgt-paginator>
+              <p class="demo-output" style="margin-top: 8px;">Pagina atual: <strong>{{ pag1 }}</strong></p>
+            </div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 16px;">
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">100 itens / 10 por pagina:</p>
+              <tgt-paginator [totalItems]="100" [pageSize]="10" [currentPage]="pag2" (changePage)="pag2 = $event">
+              </tgt-paginator>
+              <p class="demo-output" style="margin-top: 8px;">Pagina atual: <strong>{{ pag2 }}</strong></p>
+            </div>
+            <div style="border-top: 1px solid #e2e8f0; padding-top: 16px;">
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">1.250 itens / 25 por pagina:</p>
+              <tgt-paginator [totalItems]="1250" [pageSize]="25" [currentPage]="pag3" (changePage)="pag3 = $event">
+              </tgt-paginator>
+              <p class="demo-output" style="margin-top: 8px;">Pagina atual: <strong>{{ pag3 }}</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-divider -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-divider</code> — Linha divisoria
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Sem inputs ou outputs. Apenas renderiza uma linha divisoria.</span>
+          </div>
+          <div class="demo-canvas" style="flex-direction: column; gap: 0; padding: 20px;">
+            <p style="color: #64748b; font-size: 14px;">Conteudo acima do divider</p>
+            <tgt-divider></tgt-divider>
+            <p style="color: #64748b; font-size: 14px;">Conteudo abaixo do divider</p>
+            <tgt-divider></tgt-divider>
+            <p style="color: #64748b; font-size: 14px;">E mais um...</p>
+          </div>
+        </div>
+
+        <!-- ==================== CENARIO REAL ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Lista com filtros e paginacao</div>
+          <div class="demo-form" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <span style="font-size: 13px; color: #64748b;">Filtros:</span>
+              <chips-selects [label]="'Ativos'" color="success" [mode]="'outline'" [control]="filterChip"
+                (clicked)="filterClicked = $event"></chips-selects>
+              <chips-selects [label]="'Todos'" color="primary" [control]="filterChip"></chips-selects>
+              <chips-selects [label]="'Inativos'" color="error" [control]="filterChip"></chips-selects>
+            </div>
+            <table class="api-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Status</th>
+                  <th>Acoes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Joao Silva</strong></td>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="true"></tgt-status-circle>Ativo
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display: flex; gap: 4px;">
+                      <tgt-button icon="edit" size="small"></tgt-button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Maria Santos</strong></td>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="false"></tgt-status-circle>Inativo
+                    </div>
+                  </td>
+                  <td>
+                    <div style="display: flex; gap: 4px;">
+                      <tgt-button icon="edit" size="small"></tgt-button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="display: flex; justify-content: flex-end;">
+              <tgt-paginator [totalItems]="25" [pageSize]="10" [currentPage]="pag3" (changePage)="pag3 = $event">
+              </tgt-paginator>
+            </div>
+          </div>
+        </div>
+
+        <!-- API Tables -->
+        <div class="api-section">
+          <h3>tgt-chips API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of chipsApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-status-circle API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>status</code></td>
+                <td><code>boolean</code></td>
+                <td>-</td>
+                <td><code>true</code> = ativo (verde) | <code>false</code> = cancelado (vermelho)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-stepper API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of stepperApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-paginator API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of paginatorApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-divider API</h3>
+          <p>{{ dividerApiNote }}</p>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- DATA -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'data'">
+        <div class="section-header">
+          <h2>Data & Visualizacao</h2>
+          <p>
+            Tabela, campos somente leitura e pipes para formatacao de dados.
+          </p>
+        </div>
+
+
+        <!-- ==================== tgt-list ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-list</code> — Lista com cabecalho e itens
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Lista flexivel com <code>&lt;tgt-header-list&gt;</code> e
+              <code>&lt;tgt-item-list&gt;</code>. Suporta <code>*ngFor</code> para itens dinamicos.</span>
+          </div>
+          <div class="demo-canvas" style="overflow-x: auto">
+            <tgt-list>
+              <div header class="header-list">
+                <tgt-header-list>
+                  <tgt-header-col>Projeto</tgt-header-col>
+                  <!-- <tgt-header-col>Periodo</tgt-header-col> -->
+                  <tgt-header-col>Status</tgt-header-col>
+                  <tgt-header-col>Orcamento</tgt-header-col>
+                  <tgt-header-col>Ações</tgt-header-col>
+                </tgt-header-list>
+              </div>
+              <div body>
+                <tgt-item-list>
+                  <tgt-item-data>Supervisao Escolar</tgt-item-data>
+                  <!-- <tgt-item-data>01/03/24 a 30/06/24</tgt-item-data> -->
+                  <tgt-item-data>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="true"></tgt-status-circle>Ativa
+                    </div>
+                  </tgt-item-data>
+                  <tgt-item-data>{{ 1000000 | currency: 'R$ ' }}</tgt-item-data>
+                  <tgt-item-data>
+                    <tgt-button icon="trending_flat" size="middle" color="secundary"></tgt-button>
+                    <tgt-button icon="visibility" size="middle" color="stage"></tgt-button>
+                  </tgt-item-data>
+                </tgt-item-list>
+                <tgt-item-list>
+                  <tgt-item-data>Reforma Predial</tgt-item-data>
+                  <!-- <tgt-item-data>15/07/24 a 31/12/24</tgt-item-data> -->
+                  <tgt-item-data>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="false"></tgt-status-circle>Cancelada
+                    </div>
+                  </tgt-item-data>
+                  <tgt-item-data>{{ 500000 | currency: 'R$ ' }}</tgt-item-data>
+                  <tgt-item-data>
+                    <tgt-button icon="trending_flat" size="middle" color="secundary"></tgt-button>
+                    <tgt-button icon="visibility" size="middle" color="stage"></tgt-button>
+                  </tgt-item-data>
+                </tgt-item-list>
+                <tgt-item-list>
+                  <tgt-item-data>Capacitacao Docente</tgt-item-data>
+                  <!-- <tgt-item-data>01/01/25 a 30/06/25</tgt-item-data> -->
+                  <tgt-item-data>
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="true"></tgt-status-circle>Em andamento
+                    </div>
+                  </tgt-item-data>
+                  <tgt-item-data>{{ 250000 | currency: 'R$ ' }}</tgt-item-data>
+                  <tgt-item-data>
+                    <tgt-button icon="trending_flat" size="middle" color="secundary"></tgt-button>
+                    <tgt-button icon="visibility" size="middle" color="stage"></tgt-button>
+                  </tgt-item-data>
+                </tgt-item-list>
+              </div>
+            </tgt-list>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-table ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-table</code> — Tabela de dados
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Tabela com cabecalho definido por <code>headers</code>. Preenca o
+              <code>&lt;tbody&gt;</code> manualmente ou com <code>*ngFor</code>.</span>
+          </div>
+          <div class="demo-canvas" style="overflow-x: auto">
+            <tgt-table [headers]="dataHeaders">
+              <tbody>
+                <tr class="item-table">
+                  <td class="table-data"><strong>Joao Silva</strong></td>
+                  <td class="table-data">joao&#64;email.com</td>
+                  <td class="table-data">Sao Paulo</td>
+                  <td class="table-data">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="true"></tgt-status-circle>Ativo
+                    </div>
+                  </td>
+                </tr>
+                <tr class="item-table">
+                  <td class="table-data"><strong>Maria Santos</strong></td>
+                  <td class="table-data">maria&#64;email.com</td>
+                  <td class="table-data">Rio de Janeiro</td>
+                  <td class="table-data">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="false"></tgt-status-circle>Inativo
+                    </div>
+                  </td>
+                </tr>
+                <tr class="item-table">
+                  <td class="table-data"><strong>Pedro Oliveira</strong></td>
+                  <td class="table-data">pedro&#64;email.com</td>
+                  <td class="table-data">Belo Horizonte</td>
+                  <td class="table-data">
+                    <div style="display: flex; align-items: center; gap: 6px;">
+                      <tgt-status-circle [status]="true"></tgt-status-circle>Ativo
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </tgt-table>
+          </div>
+        </div>
+
+        <!-- tgt-table com acoes -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-table</code> — Com colunas de acoes
+          </div>
+          <div class="demo-canvas" style="overflow-x: auto">
+            <tgt-table [headers]="actionHeaders">
+              <tbody>
+                <tr class="item-table">
+                  <td class="table-data">Matematica</td>
+                  <td class="table-data">Prof. Ana</td>
+                  <td class="table-data">45</td>
+                  <td class="table-data">
+                    <div style="display: flex; gap: 4px;">
+                      <tgt-button icon="edit" size="small" fieldButton="outline"></tgt-button>
+                      <tgt-button icon="delete" size="small" [color]="'error'"></tgt-button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="item-table">
+                  <td class="table-data">Portugues</td>
+                  <td class="table-data">Prof. Carlos</td>
+                  <td class="table-data">38</td>
+                  <td class="table-data">
+                    <div style="display: flex; gap: 4px;">
+                      <tgt-button icon="edit" size="small" fieldButton="outline"></tgt-button>
+                      <tgt-button icon="delete" size="small" [color]="'error'"></tgt-button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="item-table">
+                  <td class="table-data">Historia</td>
+                  <td class="table-data">Prof. Lucia</td>
+                  <td class="table-data">32</td>
+                  <td class="table-data">
+                    <div style="display: flex; gap: 4px;">
+                      <tgt-button icon="edit" size="small" fieldButton="outline"></tgt-button>
+                      <tgt-button icon="delete" size="small" [color]="'error'"></tgt-button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </tgt-table>
+          </div>
+        </div>
+
+        <!-- ==================== tgt-input-view + pipes ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-input-view</code> — Campos somente leitura
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Exibe dados sem permitir edicao. Suporta mascaras via <code>mask</code> e
+              pipes.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-input-view label="CPF" value="12345678900">
+            </tgt-input-view>
+            <tgt-input-view label="CPF com mascara" [value]="'12345678900' | cpfCnpj">
+            </tgt-input-view>
+            <tgt-input-view label="CEP" value="01001000">
+            </tgt-input-view>
+            <tgt-input-view label="CEP com mascara" [value]="'01001000' | cep">
+            </tgt-input-view>
+            <tgt-input-view label="Horario" value="08:30:00.000">
+            </tgt-input-view>
+            <tgt-input-view label="Horario formatado" [value]="'08:30:00.000' | horas">
+            </tgt-input-view>
+            <tgt-input-view label="Telefone" [value]="'11999999999' | phoneFormat">
+            </tgt-input-view>
+          </div>
+        </div>
+
+        <!-- ==================== CENARIO REAL ==================== -->
+        <div class="demo-box">
+          <div class="demo-title">Cenario real — Ficha de cadastro com dados formatados</div>
+          <div class="demo-form" style="padding: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <tgt-input-view label="Nome completo" value="Joao da Silva">
+              </tgt-input-view>
+              <tgt-input-view label="CPF" [value]="'12345678900' | cpfCnpj">
+              </tgt-input-view>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+              <tgt-input-view label="E-mail" value="joao&#64;email.com">
+              </tgt-input-view>
+              <tgt-input-view label="Telefone" [value]="'11999999999' | phoneFormat">
+              </tgt-input-view>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+              <tgt-input-view label="CEP" [value]="'01001000' | cep">
+              </tgt-input-view>
+              <tgt-input-view label="Horario" value="14:00:00.000">
+              </tgt-input-view>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== API Tables ==================== -->
+        <div class="api-section">
+          <h3>tgt-table API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of tableApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- LAYOUT -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'layout'">
+        <div class="section-header">
+          <h2>Layout</h2>
+          <p>
+            Modais, sidebars, abas, divisores e avatars para estruturar paginas e interfaces.
+          </p>
+        </div>
+
+        <!-- tgt-modal -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-modal</code> — Modal overlay
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Modal controlado por <code>[openOrClose]</code>. Suporta largura custom via
+              <code>[witdhModal]</code>. Fecha ao clicar no fundo escuro.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button (click)="modalOpen_1 = true" icon="open_in_new" color="primary">
+              Abrir Modal Padrao
+            </tgt-button>
+            <tgt-button (click)="modalOpen_2 = true" icon="aspect_ratio" color="stage">
+              Abrir Modal Largo (700px)
+            </tgt-button>
+          </div>
+          <tgt-modal [openOrClose]="modalOpen_2" [witdhModal]="modalWidth">
+            <div class="demo-modal" style="padding: 16px;">
+              <h2 style="margin: 0 0 8px 0;">Demo Modal</h2>
+              <p>Este e um exemplo de modal da biblioteca tgt-ui. Pode conter formularios, tabelas, etc.</p>
+              <tgt-input-icon [border_radios]="true" [border]="true" [control]="inputControl" label="Campo no modal"
+                placeholder="Digite algo...">
+              </tgt-input-icon>
+              <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end;">
+                <tgt-button (click)="modalOpen_2 = false" color="error" icon="close">Fechar</tgt-button>
+                <tgt-button (click)="modalOpen_2 = false" color="primary" icon="check">Confirmar</tgt-button>
+              </div>
+            </div>
+          </tgt-modal>
+
+          <tgt-modal [openOrClose]="modalOpen_1" [witdhModal]="'auto'">
+            <div class="demo-modal" style="padding: 24px;">
+              <h3>Cartão de Crédito</h3>
+              <p style="font-size: 13px; color: #64748b;">Digite o CVV para virar o cartão.</p>
+              <form [formGroup]="creditCardGroup" style="margin-top: 16px;">
+                <div class="demo-modal-cartao">
+                  <tgt-credit-card [group]="creditCardGroup"></tgt-credit-card>
+                </div>
+                <div style="margin-top: 16px;">
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <tgt-input-icon [border_radios]="true" [border]="true" [control]="creditCardGroup.controls.cardName"
+                      label="Nome no cartão" placeholder="Nome completo">
+                    </tgt-input-icon>
+                    <tgt-input-icon [border_radios]="true" [border]="true"
+                      [control]="creditCardGroup.controls.cardNumber" label="Número do cartão"
+                      placeholder="0000 0000 0000 0000" mask="0000 0000 0000 0000">
+                    </tgt-input-icon>
+                    <tgt-input-icon [border_radios]="true" [border]="true"
+                      [control]="creditCardGroup.controls.cardMouth" label="Validade" placeholder="MM/AA" mask="00/00">
+                    </tgt-input-icon>
+                    <tgt-input-icon [border_radios]="true" [border]="true" [control]="creditCardGroup.controls.cardCvv"
+                      label="CVV" placeholder="CVV" mask="000">
+                    </tgt-input-icon>
+                    <div></div>
+                  </div>
+                </div>
+              </form>
+              <div style="margin-top: 12px; display: flex; gap: 8px; justify-content: flex-end;">
+                <tgt-button (click)="modalOpen_1 = false" color="error" icon="close">Fechar</tgt-button>
+              </div>
+            </div>
+          </tgt-modal>
+        </div>
+
+        <!-- sidebar -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>sidebar</code> — Painel lateral
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Painel lateral deslizante com cabecalho automatico. Adaptavel para mobile e
+              desktop. Fecha ao clicar no fundo escuro.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button (click)="toggleSidebar()" icon="menu_open" color="primary">
+              Abrir Sidebar
+            </tgt-button>
+          </div>
+
+          <sidebar [title]="'Demo Sidebar'" [sidebarOpen]="sidebarOpen" (sidebarClosed)="sidebarOpen = false">
+            <div class="demo-sidebar" style="padding: 16px;">
+              <p>Painel lateral de conteudo com rolagem. Ideal para filtros, detalhes e formularios longos.</p>
+              <!-- <tgt-divider></tgt-divider> -->
+              <tgt-input-icon [border_radios]="true" [border]="true" [control]="emailControl" label="Busca"
+                placeholder="Buscar no sidebar...">
+              </tgt-input-icon>
+              <tgt-divider></tgt-divider>
+              <div class="demo-box">
+
+                <div class="demo-form" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+
+                  <table class="api-table">
+                    <thead>
+                      <tr>
+                        <th>Nome</th>
+                        <th>Status</th>
+                        <th>Acoes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Joao Silva</strong></td>
+                        <td>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <tgt-status-circle [status]="true"></tgt-status-circle>Ativo
+                          </div>
+                        </td>
+                        <td>
+                          <div style="display: flex; gap: 4px;">
+                            <tgt-button icon="edit" size="small"></tgt-button>
+                          </div>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>Maria Santos</strong></td>
+                        <td>
+                          <div style="display: flex; align-items: center; gap: 6px;">
+                            <tgt-status-circle [status]="false"></tgt-status-circle>Inativo
+                          </div>
+                        </td>
+                        <td>
+                          <div style="display: flex; gap: 4px;">
+                            <tgt-button icon="edit" size="small"></tgt-button>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="demo-box">
+                <div class="demo-canvas demo-form">
+                  <tgt-input-view label="CPF" value="12345678900">
+                  </tgt-input-view>
+                  <tgt-input-view label="CPF com mascara" [value]="'12345678900' | cpfCnpj">
+                  </tgt-input-view>
+                  <tgt-input-view label="CEP" value="01001000">
+                  </tgt-input-view>
+                  <tgt-input-view label="CEP com mascara" [value]="'01001000' | cep">
+                  </tgt-input-view>
+
+                </div>
+              </div>
+              <tgt-button (click)="toggleSidebar()" color="error" icon="close">
+                Fechar Sidebar
+              </tgt-button>
+            </div>
+          </sidebar>
+        </div>
+
+        <!-- app-tabs -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>app-tabs</code> — Navegacao por abas
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Abas com icones e labels. Suporta <code>border</code>, <code>darkMode</code> e
+              <code>width</code> expandido. Emite <code>change</code> ao trocar de aba.</span>
+          </div>
+          <div class="demo-canvas" style="flex-direction: column; align-items: stretch; gap: 24px;">
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Basico com borda:</p>
+              <app-tabs [tabs]="demoTabs1" [border]="true" (change)="onDemoTabChange($event)">
+              </app-tabs>
+              <p class="demo-output" *ngIf="demoTabSelected">
+                Aba selecionada: <strong>{{ demoTabSelected }}</strong>
+              </p>
+            </div>
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Expandido (width):</p>
+              <app-tabs [tabs]="demoTabs2" [border]="true" [width]="true" (change)="onDemoTabChange2($event)">
+              </app-tabs>
+            </div>
+            <div>
+              <p style="font-size: 13px; color: #64748b; margin: 0 0 8px;">Dark mode:</p>
+              <app-tabs [tabs]="demoTabs3" [border]="false" [darkMode]="true" (change)="onDemoTabChange3($event)">
+              </app-tabs>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-divider -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-divider</code> — Linha divisoria
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Linha divisoria simples, sem inputs ou outputs.</span>
+          </div>
+          <div class="demo-canvas" style="flex-direction: column; gap: 0; padding: 20px;">
+            <p style="color: #64748b; font-size: 14px;">Conteudo acima do divider</p>
+            <tgt-divider></tgt-divider>
+            <p style="color: #64748b; font-size: 14px;">Conteudo entre dois dividers</p>
+            <tgt-divider></tgt-divider>
+            <p style="color: #64748b; font-size: 14px;">Conteudo abaixo do divider</p>
+          </div>
+        </div>
+
+        <!-- tgt-perfil -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-perfil</code> — Avatar
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Avatar com iniciais do nome do usuario. Tamanhos <code>small</code> e
+              <code>middle</code>, com ou sem borda e icone.</span>
+          </div>
+          <div class="demo-canvas" style="align-items: center;">
+            <div style="display: flex; gap: 24px; align-items: center;">
+              <div style="text-align: center;">
+                <tgt-perfil [nome]="'Gabriel Silva'" size="small"></tgt-perfil>
+                <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Small</p>
+              </div>
+              <div style="text-align: center;">
+                <tgt-perfil [nome]="'Gabriel Silva'" size="middle"></tgt-perfil>
+                <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Middle</p>
+              </div>
+              <div style="text-align: center;">
+                <tgt-perfil [nome]="'Gabriel Silva'" size="middle" [icon]="true"></tgt-perfil>
+                <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Middle + Icon</p>
+              </div>
+              <div style="text-align: center;">
+                <tgt-perfil [nome]="'Maria Santos'" size="small" border="none"></tgt-perfil>
+                <p style="font-size: 11px; color: #64748b; margin-top: 4px;">Small sem borda</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============================================ -->
+        <!-- API Tables -->
+        <!-- ============================================ -->
+        <div class="api-section">
+          <h3>tgt-modal API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of modalApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>sidebar API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of sidebarApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>app-tabs API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of tabsApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h4>Outputs</h4>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Output</th>
+                <th>Tipo</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let o of tabsApiOut">
+                <td><code>{{ o.name }}</code></td>
+                <td><code>{{ o.type }}</code></td>
+                <td>{{ o.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-perfil API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of perfilApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-divider API</h3>
+          <p>{{ dividerApiNote }}</p>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ICONS -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'icons'">
+        <div class="section-header">
+          <h2>Icons</h2>
+          <p>
+            Todos os icones usados nos componentes da bibliotecatgt-ui, baseados em
+            <a href="https://fonts.google.com/icons" target="_blank">Google Material Symbols</a>.
+            Use <code>&lt;span class="material-symbols-outlined"&gt;nome_do_icone&lt;/span&gt;</code> no template.
+          </p>
+        </div>
+
+        @for (cat of iconDemoCategories; track cat.category) {
+        <div class="demo-box">
+          <div class="demo-title">{{ cat.category }}</div>
+          <div class="icon-grid">
+            @for (icon of cat.icons; track icon) {
+            <div class="icon-card">
+              <span class="material-symbols-outlined icon-demo">{{ icon }}</span>
+              <span class="icon-name">{{ icon }}</span>
+            </div>
+            }
+          </div>
+        </div>
+        }
+
+        <div class="api-section">
+          <h3>Como usar</h3>
+          <div class="code-block" style="margin: 0">
+            <pre><code>&lt;span class="material-symbols-outlined"&gt;home&lt;/span&gt;
+&lt;span class="material-symbols-outlined"&gt;person&lt;/span&gt;
+&lt;span class="material-symbols-outlined"&gt;arrow_forward&lt;/span&gt;
+
+&lt;!-- Com estilo inline -->
+&lt;span class="material-symbols-outlined" style="font-size: 32px; color: #00E554;"&gt;
+  save
+&lt;/span&gt;</code></pre>
+          </div>
+          <table class="api-table" style="margin-top: 16px">
+            <thead>
+              <tr>
+                <th>Estilo CSS</th>
+                <th>Descrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>font-size</code></td>
+                <td>Tamanho do ícone (padrão 20px)</td>
+              </tr>
+              <tr>
+                <td><code>color</code></td>
+                <td>Cor do ícone</td>
+              </tr>
+              <tr>
+                <td><code>font-variation-settings: 'FILL' 1</code></td>
+                <td>Ícone preenchido</td>
+              </tr>
+              <tr>
+                <td><code>font-variation-settings: 'wght' 700</code></td>
+                <td>Peso da fonte (bold)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- DIRECTIVES & PIPES -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'directives'">
+        <div class="section-header">
+          <h2>Directives & Pipes</h2>
+          <p>
+            Diretivas que adicionam comportamento e pipes que formatam dados nos templates.
+          </p>
+        </div>
+
+        <!-- Tooltip -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>appTooltip</code> — Tooltip dinamica
+          </div>
+          <div class="demo-canvas">
+            <button [appTooltip]="'Clique para salvar'" [tooltipPosition]="'top'"
+              style="padding: 10px 20px; background: #00A73B; color: white; border: none; border-radius: 8px; cursor: pointer; margin: 8px;">
+              Hover me (top)
+            </button>
+            <button [appTooltip]="'Info adicional'" [tooltipPosition]="'bottom'"
+              style="padding: 10px 20px; background: #5BBDF1; color: white; border: none; border-radius: 8px; cursor: pointer; margin: 8px;">
+              Hover me (bottom)
+            </button>
+            <button [appTooltip]="'Editar item'" [tooltipPosition]="'left'"
+              style="padding: 10px 20px; background: #FE9E59; color: white; border: none; border-radius: 8px; cursor: pointer; margin: 8px;">
+              Hover me (left)
+            </button>
+            <button [appTooltip]="'Remover item'" [tooltipPosition]="'right'"
+              style="padding: 10px 20px; background: #EE0D43; color: white; border: none; border-radius: 8px; cursor: pointer; margin: 8px;">
+              Hover me (right)
+            </button>
+          </div>
+        </div>
+
+        <!-- Pipes -->
+        <div class="demo-box">
+          <div class="demo-title">Pipes disponiveis</div>
+          <div class="demo-canvas">
+            <table class="api-table" style="width: 100%">
+              <thead>
+                <tr>
+                  <th>Pipe</th>
+                  <th>Nome</th>
+                  <th>Entrada</th>
+                  <th>Saida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>cpfCnpj</code></td>
+                  <td>CPF/CNPJ</td>
+                  <td><code>{{ '12345678900' }}</code></td>
+                  <td><strong>{{ '12345678900' | cpfCnpj }}</strong></td>
+                </tr>
+                <tr>
+                  <td><code>cep</code></td>
+                  <td>CEP</td>
+                  <td><code>{{ '01001000' }}</code></td>
+                  <td><strong>{{ '01001000' | cep }}</strong></td>
+                </tr>
+                <tr>
+                  <td><code>horas</code></td>
+                  <td>Horas</td>
+                  <td><code>{{ '08:30:00.000' }}</code></td>
+                  <td><strong>{{ '08:30:00.000' | horas }}</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tooltip API -->
+        <div class="api-section">
+          <h3>appTooltip API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>appTooltip</code></td>
+                <td><code>string</code></td>
+                <td>-</td>
+                <td>Texto do tooltip</td>
+              </tr>
+              <tr>
+                <td><code>tooltipPosition</code></td>
+                <td><code>'top' | 'bottom' | 'left' | 'right'</code></td>
+                <td><code>'top'</code></td>
+                <td>Posicionamento</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Delay:</strong> 600ms antes de exibir (evita flash)</p>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ADVANCED -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'advanced'">
+        <div class="section-header">
+          <h2>Advanced</h2>
+          <p>
+            Componentes avancados: selecao dropdown, checkbox multi-selecao, grid de notas, historico de usuario e
+            painel de aprovacao.
+          </p>
+        </div>
+
+        <!-- button-select -->
+        <div class="demo-box has-dropdown">
+          <div class="demo-title">
+            <code>button-select</code> — Dropdown botao
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Dropdown renderizado como botao. Emite o valor selecionado via
+              <code>changeValue</code>.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <button-select [border]="true" label="Selecione a materia" [options]="selectOptions"
+              [control]="btnSelectControl" [valueOptionSelected]="btnSelectValue"
+              (changeValue)="btnSelectOutput = $event">
+            </button-select>
+            <p class="demo-output" *ngIf="btnSelectOutput !== null && btnSelectOutput !== undefined">
+              Valor selecionado: <strong>{{ btnSelectOutput }}</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- tgt-checkbox-modal -->
+        <div class="demo-box" *ngIf="activeTab === 'advanced'">
+          <div class="demo-title">
+            <code>tgt-checkbox-modal</code> — Checkbox multi-selecao
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Checkbox que abre um modal dropdown para selecao multipla de materias. As selecoes
+              aparecem como chips abaixo.</span>
+          </div>
+          <div class="demo-canvas demo-form" style="padding-bottom: 0; overflow: visible;">
+            <tgt-checkbox-modal label="Selecione materias" [options]="materiasOptions" [control]="chkModalControl"
+              (changeValue)="onCheckModalChange($event)">
+            </tgt-checkbox-modal>
+          </div>
+          <div class="demo-canvas" *ngIf="selectedMaterias.length > 0">
+            <div class="chips-display">
+              <chips-selects *ngFor="let materia of selectedMaterias" [label]="materia.label" color="primary"
+                (clicked)="removeMateria(materia)">
+              </chips-selects>
+            </div>
+          </div>
+        </div>
+
+        <!-- lancar-notas -->
+        <!-- <div class="demo-box">
+          <div class="demo-title">
+            <code>lancar-notas</code> — Grid editavel de notas
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Grid com navegacao por setas. Use Tab ou setas para navegar entre celulas.</span>
+          </div>
+          <div class="demo-canvas" style="overflow-x: auto;">
+            <lancar-notas></lancar-notas>
+          </div>
+        </div> -->
+
+        <!-- tgt-historico-usuario -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-historico-usuario</code> — Timeline de historico
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Timeline com historico do usuario e expandable "ver mais".</span>
+          </div>
+          <div class="demo-canvas" style="padding: 20px;">
+            <tgt-historico-usuario></tgt-historico-usuario>
+          </div>
+        </div>
+
+        <!-- app-solicitacao-aprovacao -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>app-solicitacao-aprovacao</code> — Painel de aprovacao
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Painel com historico, informacoes detalhadas e campo para observacao.</span>
+          </div>
+          <div class="demo-canvas">
+            <app-solicitacao-aprovacao></app-solicitacao-aprovacao>
+          </div>
+        </div>
+
+        <!-- ==================== API Tables ==================== -->
+        <div class="api-section">
+          <h3>button-select API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of buttonSelectApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-checkbox-modal API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let i of checkboxModalApi">
+                <td><code>{{ i.name }}</code></td>
+                <td><code>{{ i.type }}</code></td>
+                <td><code>{{ i.default }}</code></td>
+                <td>{{ i.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ALERTS -->
+      <!-- ============================================ -->
+      <section class="showcase-section" *ngIf="activeTab === 'alerts'">
+        <div class="section-header">
+          <h2>Alerts & Loading</h2>
+          <p>
+            Componentes de alerta visual (banner), skeleton loaders e indicador de carregamento.
+            Use <code>&lt;tgt-alert&gt;</code> para banners informativos, <code>&lt;tgt-skeleton&gt;</code>
+            para placeholders de carregamento, e <code>&lt;tgt-loader&gt;</code> para overlay de loading.
+          </p>
+        </div>
+
+        <!-- tgt-alert: All types -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-alert</code> — Variantes solid
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Tipos disponiveis: <code>success</code>, <code>error</code>, <code>warning</code>,
+              <code>info</code>. Todos com icone e titulo opcionais.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-alert type="success" title="Sucesso!" message="Operacao realizada com sucesso."></tgt-alert>
+            <tgt-alert type="error" title="Erro" message="Nao foi possivel salvar. Tente novamente."></tgt-alert>
+            <tgt-alert type="warning" title="Atencao" message="Voce tem 3 pendencias nao resolvidas."></tgt-alert>
+            <tgt-alert type="info" title="Informacao"
+              message="Atualizacao do sistema disponivel na versao 2.4.1"></tgt-alert>
+          </div>
+        </div>
+
+        <!-- tgt-alert: outlined -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-alert</code> — Variantes outlined
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Use <code>outlined="true"</code> para fundo transparente com borda colorida.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-alert [outlined]="true" type="success" title="Arquivo enviado"
+              message="O upload foi concluido."></tgt-alert>
+            <tgt-alert [outlined]="true" type="error" title="Conexao perdida"
+              message="Verifique sua conexao com a internet."></tgt-alert>
+            <tgt-alert [outlined]="true" type="warning" title="Expirando"
+              message="Sua sessao expira em 5 minutos."></tgt-alert>
+            <tgt-alert [outlined]="true" type="info" title="Dica"
+              message="Use Ctrl+S para salvar rapidamente."></tgt-alert>
+          </div>
+        </div>
+
+        <!-- tgt-alert: closable off -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-alert</code> — Sem botao de fechar
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Use <code>closable="false"</code> para alertas permanentes.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <tgt-alert type="info" [title]="'Sistema em manutencao'"
+              [message]="'Atualizamos nossos servicos as 03:00 UTC.'" [closable]="false"></tgt-alert>
+            <tgt-alert type="warning" [title]="'Versao de teste'" [message]="'Este ambiente e apenas demonstrativo.'"
+              [closable]="false"></tgt-alert>
+          </div>
+        </div>
+
+        <!-- Toast demo -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>ToastService</code> — Notificacoes toast
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Notificacoes temporarias (5s auto-close). Disponha <code>&lt;tgt-loader&gt;</code>
+              na sua pagina e chame <code>toast.success()</code>, <code>toast.error()</code>, etc.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button (click)="showSuccessToast()" icon="check_circle" color="success">Toast Sucesso</tgt-button>
+            <tgt-button (click)="showErrorToast()" icon="cancel" color="error">Toast Erro</tgt-button>
+            <tgt-button (click)="showWarningToast()" icon="warning" color="warning">Toast Aviso</tgt-button>
+            <tgt-button (click)="showInfoToast()" icon="info" color="stage">Toast Informacao</tgt-button>
+          </div>
+        </div>
+
+        <!-- tgt-skeleton -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-skeleton</code> — Placeholder de carregamento
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Skeleton com animacao shimmer. Configure <code>width</code>, <code>height</code> e
+              <code>borderRadius</code>.</span>
+          </div>
+          <div class="demo-canvas demo-form">
+            <!-- Card skeleton -->
+            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px;">
+              <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px;">
+                <tgt-skeleton width="44px" height="44px" borderRadius="50%"></tgt-skeleton>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 6px;">
+                  <tgt-skeleton width="70%" height="16px"></tgt-skeleton>
+                  <tgt-skeleton width="50%" height="12px"></tgt-skeleton>
+                </div>
+              </div>
+              <tgt-skeleton width="100%" height="12px" style="margin-bottom: 8px;"></tgt-skeleton>
+              <tgt-skeleton width="90%" height="12px" style="margin-bottom: 8px;"></tgt-skeleton>
+              <tgt-skeleton width="60%" height="12px"></tgt-skeleton>
+            </div>
+
+            <!-- List skeleton -->
+            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px;">
+              <p style="font-size: 13px; color: #94a3b8; margin: 0 0 12px;">Lista carregando:</p>
+              <div *ngFor="let i of [1,2,3,4]; let last = last"
+                style="display: flex; gap: 12px; align-items: center; padding: 8px 0;"
+                [style.border-bottom]="!last ? '1px solid #f1f5f9' : 'none'">
+                <tgt-skeleton width="36px" height="36px" borderRadius="8px"></tgt-skeleton>
+                <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+                  <tgt-skeleton width="80%" height="14px"></tgt-skeleton>
+                  <tgt-skeleton width="50%" height="10px"></tgt-skeleton>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- tgt-loader -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-loader</code> — Indicador de carregamento
+          </div>
+          <div class="demo-canvas demo-desc">
+            <span class="demo-note">Overlay com spinner. Tamanhos: <code>small</code>, <code>middle</code>,
+              <code>large</code>.
+              Controlado via <code>LoaderService</code>.</span>
+          </div>
+          <div class="demo-canvas">
+            <tgt-button (click)="showLoader()" icon="hourglass_top" color="primary">Mostrar Loader (3s)</tgt-button>
+            <tgt-button (click)="hideLoader()" icon="stop" color="error">Esconder Loader</tgt-button>
+          </div>
+        </div>
+
+        <!-- Skeleton variants -->
+        <div class="demo-box">
+          <div class="demo-title">
+            <code>tgt-skeleton</code> — Formas e tamanhos
+          </div>
+          <div class="demo-canvas" style="align-items: center; gap: 24px;">
+            <div style="text-align: center;">
+              <tgt-skeleton width="60px" height="60px" borderRadius="8px"></tgt-skeleton>
+              <p style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Rounded</p>
+            </div>
+            <div style="text-align: center;">
+              <tgt-skeleton width="60px" height="60px" borderRadius="50%"></tgt-skeleton>
+              <p style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Circle</p>
+            </div>
+            <div style="text-align: center;">
+              <tgt-skeleton width="200px" height="14px" borderRadius="4px"></tgt-skeleton>
+              <p style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Text line</p>
+            </div>
+            <div style="text-align: center;">
+              <tgt-skeleton width="120px" height="36px" borderRadius="99px"></tgt-skeleton>
+              <p style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Button pill</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- API -->
+        <div class="api-section">
+          <h3>tgt-alert API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of alertApi">
+                <td><code>{{ a.name }}</code></td>
+                <td><code>{{ a.type }}</code></td>
+                <td><code>{{ a.default }}</code></td>
+                <td>{{ a.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>tgt-skeleton API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Tipo</th>
+                <th>Default</th>
+                <th>Descricao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of skeletonApi">
+                <td><code>{{ s.name }}</code></td>
+                <td><code>{{ s.type }}</code></td>
+                <td><code>{{ s.default }}</code></td>
+                <td>{{ s.description }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="api-section">
+          <h3>LoaderService API</h3>
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Metodo</th>
+                <th>Parametros</th>
+                <th>Retorno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of loaderApi">
+                <td><code>{{ m.name }}</code></td>
+                <td><code>{{ m.params }}</code></td>
+                <td><code>{{ m.return }}</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Code block -->
+        <div class="code-block">
+          <h3>Exemplo de codigo</h3>
+          <pre><code>&lt;!-- Alerta solid --&gt;
+&lt;tgt-alert type="success" title="Salvo!" message="Dados atualizados."&gt;&lt;/tgt-alert&gt;
+
+&lt;!-- Alerta outlined --&gt;
+&lt;tgt-alert [outlined]="true" type="warning" message="Atencao!"&gt;&lt;/tgt-alert&gt;
+
+&lt;!-- Skeleton card --&gt;
+&lt;tgt-skeleton width="80px" height="80px" borderRadius="8px"&gt;&lt;/tgt-skeleton&gt;
+&lt;tgt-skeleton width="100%" height="14px"&gt;&lt;/tgt-skeleton&gt;
+
+&lt;!-- Loader --&gt;
+constructor(private loader: LoaderService) &#123;&#125;
+this.loader.show();
+this.api.get('/data').subscribe(finalize(() =&gt; this.loader.hide()));
+
+&lt;!-- Toast --&gt;
+constructor(private toast: ToastService) &#123;&#125;
+this.toast.success('Salvo!');
+this.toast.error('Erro!');</code></pre>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Loader global -->
+<tgt-loader></tgt-loader>
