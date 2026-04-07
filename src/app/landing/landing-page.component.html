@@ -4,6 +4,9 @@
   <header class="landing-header">
     <div class="header-inner">
       <div class="header-brand">
+        <button class="menu-toggle" (click)="sidebarMenuOpen = !sidebarMenuOpen">
+          <span class="material-symbols-outlined">{{ sidebarMenuOpen ? 'close' : 'menu' }}</span>
+        </button>
         <span class="brand-icon">
           <span class="material-symbols-outlined">dashboard</span>
         </span>
@@ -19,13 +22,16 @@
     </div>
   </header>
 
+  <!-- Mobile overlay -->
+  <div class="sidenav-backdrop" [class.active]="sidebarMenuOpen" (click)="sidebarMenuOpen = false"></div>
+
   <div class="landing-body">
     <!-- ===== SIDEBAR NAV ===== -->
-    <aside class="landing-sidenav">
+    <aside class="landing-sidenav" [class.open]="sidebarMenuOpen">
       <nav>
         <ul class="items">
           <li class="item" *ngFor="let tab of tabs" [ngClass]="{selected: activeTab === tab.id}"
-            (click)="activeTab = tab.id">
+            (click)="activeTab = tab.id; sidebarMenuOpen = false">
             <a>
               <span class="material-symbols-outlined">{{ getMaterialIcon(tab.id) }}</span>
               <div class="item-description">{{ tab.label }}</div>

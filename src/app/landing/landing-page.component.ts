@@ -143,18 +143,18 @@ interface ShowcaseApiOutput {
 })
 export class LandingPageComponent implements OnInit {
   // Nav tabs
-  activeTab = 'buttons';
+  activeTab = 'advanced';
   tabs: TabSection[] = [
-    { id: 'buttons', label: 'Buttons', icon: '⊞' },
-    { id: 'inputs', label: 'Inputs', icon: 'Aa' },
-    { id: 'selection', label: 'Selection', icon: '☰' },
-    { id: 'feedback', label: 'Feedback', icon: '🔔' },
-    { id: 'data', label: 'Data', icon: '▦' },
-    { id: 'layout', label: 'Layout', icon: '▢' },
-    { id: 'icons', label: 'Icons', icon: '★' },
-    { id: 'directives', label: 'Directives & Pipes', icon: '⚙' },
     { id: 'advanced', label: 'Advanced', icon: '⚡' },
     { id: 'alerts', label: 'Alerts', icon: '🔶' },
+    { id: 'buttons', label: 'Buttons', icon: '⊞' },
+    { id: 'data', label: 'Data', icon: '▦' },
+    { id: 'directives', label: 'Directives & Pipes', icon: '⚙' },
+    { id: 'feedback', label: 'Feedback', icon: '🔔' },
+    { id: 'icons', label: 'Icons', icon: '★' },
+    { id: 'inputs', label: 'Inputs', icon: 'Aa' },
+    { id: 'layout', label: 'Layout', icon: '▢' },
+    { id: 'selection', label: 'Selection', icon: '☰' },
   ];
   camposObrigatoriosDadosCadastrais: boolean = false;
   haveUppercaseAndLowwercase = false;
@@ -283,6 +283,7 @@ export class LandingPageComponent implements OnInit {
   // -- Modal --
   modalOpen_1 = false;
   modalOpen_2 = false;
+  sidebarMenuOpen = false;
 
   // -- Credit Card demo --
   creditCardGroup = new FormGroup({
@@ -1244,16 +1245,46 @@ export class LandingPageComponent implements OnInit {
       default: "'info'",
       description: 'Tipo do alerta',
     },
-    { name: 'title', type: 'string', default: "''", description: 'Titulo do alerta' },
-    { name: 'message', type: 'string', default: "''", description: 'Mensagem do alerta' },
-    { name: 'closable', type: 'boolean', default: 'true', description: 'Exibe botao de fechar' },
-    { name: 'outlined', type: 'boolean', default: 'false', description: 'Modo com borda (fundo transparente)' },
+    {
+      name: 'title',
+      type: 'string',
+      default: "''",
+      description: 'Titulo do alerta',
+    },
+    {
+      name: 'message',
+      type: 'string',
+      default: "''",
+      description: 'Mensagem do alerta',
+    },
+    {
+      name: 'closable',
+      type: 'boolean',
+      default: 'true',
+      description: 'Exibe botao de fechar',
+    },
+    {
+      name: 'outlined',
+      type: 'boolean',
+      default: 'false',
+      description: 'Modo com borda (fundo transparente)',
+    },
   ];
 
   // -- Skeleton API --
   skeletonApi: ShowcaseApiInput[] = [
-    { name: 'width', type: 'string', default: "'100%'", description: 'Largura do skeleton' },
-    { name: 'height', type: 'string', default: "'20px'", description: 'Altura do skeleton' },
+    {
+      name: 'width',
+      type: 'string',
+      default: "'100%'",
+      description: 'Largura do skeleton',
+    },
+    {
+      name: 'height',
+      type: 'string',
+      default: "'20px'",
+      description: 'Altura do skeleton',
+    },
     {
       name: 'borderRadius',
       type: 'string',
@@ -1264,9 +1295,21 @@ export class LandingPageComponent implements OnInit {
 
   // -- Loader API --
   loaderApi: { name: string; params: string; return: string }[] = [
-    { name: 'show()', params: 'loadingSubject?: Subject<boolean>', return: 'void' },
-    { name: 'hide()', params: 'loadingSubject?: Subject<boolean>', return: 'void' },
-    { name: 'executeWithLoader()', params: 'observable: Observable<T>, loadingSubject?: Subject<boolean>', return: 'Observable<T> com finalize()' },
+    {
+      name: 'show()',
+      params: 'loadingSubject?: Subject<boolean>',
+      return: 'void',
+    },
+    {
+      name: 'hide()',
+      params: 'loadingSubject?: Subject<boolean>',
+      return: 'void',
+    },
+    {
+      name: 'executeWithLoader()',
+      params: 'observable: Observable<T>, loadingSubject?: Subject<boolean>',
+      return: 'Observable<T> com finalize()',
+    },
   ];
 
   onCheckModalChange(event: any) {
