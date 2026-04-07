@@ -1,0 +1,60 @@
+@import "../../../assets/styles/colors.scss";
+
+main {
+  .main-tabs {
+    width: 100%;
+    transition: background-color 0.2s;
+
+    .tabs {
+      display: flex;
+      flex-direction: row;
+
+      .tab {
+        cursor: pointer;
+        height: 64px;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: center;
+        align-items: center;
+        transition: background-color 0.15s;
+
+        .label {
+          font-size: 14px;
+          font-weight: 600;
+          transition: color 0.15s;
+        }
+
+        &.selected {
+          border-bottom: solid 2px #008A2F;
+        }
+
+        &:hover {
+          background-color: rgba(0, 0, 0, 0.04);
+          border-bottom: solid 2px #008A2F;
+        }
+      }
+    }
+  }
+
+  &.dark {
+    .main-tabs {
+      background-color: #1e1e1e;
+
+      .tabs .tab {
+        .label {
+          color: #f3f4f3;
+        }
+
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .material-symbols-outlined {
+          color: #f3f4f3 !important;
+        }
+      }
+    }
+  }
+}

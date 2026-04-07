@@ -1,0 +1,38 @@
+<table>
+  <thead>
+      <tr>
+          @for (header of headers; track header) {
+              <th>{{ header }}</th>
+          }
+      </tr>
+  </thead>
+  <tbody>
+      @for (row of data; let rowIndex = $index; track rowIndex) {
+          <tr>
+              @for (key of objectKeys(row); let colIndex = $index; track colIndex) {
+                  <td>
+                      <input #inputElement type="number" [value]="row[key]"
+                             (input)="updateValue($event, rowIndex, key)"
+                             (keydown)="navigateTable($event, rowIndex, colIndex)" />
+                  </td>
+              }
+          </tr>
+      }
+  </tbody>
+</table>
+
+<!-- <table>
+  <thead>
+    <tr>
+      <th *ngFor="let header of headers">{{ header }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let row of data; let rowIndex = index">
+      <td *ngFor="let key of objectKeys(row); let colIndex = index">
+        <input #inputElement type="number" [value]="row[key]" (input)="updateValue($event, rowIndex, key)"
+          (keydown)="navigateTable($event, rowIndex, colIndex)" />
+      </td>
+    </tr>
+  </tbody>
+</table> -->

@@ -1,0 +1,50 @@
+.side-notification-container {
+  height: 100%;
+}
+
+.side-notification-container main {
+  overflow-y: auto;
+  height: 98%;
+}
+
+.side-notification-container .side-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding: 6px 0px;
+}
+
+.side-notification-container .side-notification-header h5 {
+  cursor: pointer;
+}
+
+.notification {
+  display: flex;
+  padding: 12px;
+  justify-content: space-between;
+
+  border: 1px solid #000;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.notification div {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+}
+
+.material-symbols-outlined {
+  padding: 12px;
+  border-radius: 50%;
+  background-color: #BAF0B6;
+  cursor: pointer;
+}
+
+.not-notification {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}

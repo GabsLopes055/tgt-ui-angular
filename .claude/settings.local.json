@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx ng:*)",
+      "Bash(find C:/Users/Gabriel/Desktop/ui-angular/src/private/shared -type f -name *.html -exec echo {})",
+      "Bash(2)",
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "Bash(find C:/Users/Gabriel/Desktop/ui-angular/src/app/shared/ -name *table* -o -name *list* -o -name *item* -o -name *header*)",
+      "Bash(find C:/Users/Gabriel/Desktop/ui-angular/src/private/shared -name *.component.ts -path */layout/* -o -name *modal* -o -name *sidebar* -o -name *divider* -o -name *tabs*)"
+    ]
+  }
+}

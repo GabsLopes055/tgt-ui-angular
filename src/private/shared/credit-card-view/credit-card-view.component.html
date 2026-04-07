@@ -1,0 +1,19 @@
+<main>
+  <div class="cartao" [ngStyle]="{backgroundColor: cartao.color || '#FFD200'}">
+    <div class="content">
+      <div class="header-content">
+        <img src="/assets/images/card/rede-shop.png" width="36" height="29" alt="">
+        <span class="card-flag">{{cartao.brand || 'VISA'}}</span>
+      </div>
+      <div class="body-content">
+        <div class="card-number">
+          {{cartao.cardNumber | cardNumber}}
+        </div>
+        <div class="dados">
+          <div class="name">{{ cartao.cardName}}</div>
+          <div class="mes">{{cartao.cardMouth | mouthCard}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

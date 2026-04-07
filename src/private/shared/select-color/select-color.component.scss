@@ -1,0 +1,37 @@
+.all {
+  // position: absolute;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 8px;
+
+  .circles {
+    .circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+
+    }
+    .verde {
+      background-color: green;
+    }
+    .vermelho {
+      background-color: red;
+    }
+    .azul {
+      background-color: blue;
+    }
+    .amarelo {
+      background-color: yellow;
+    }
+    .rosa {
+      background-color: pink;
+    }
+    .roxo {
+      background-color: purple;
+    }
+    .laranja {
+      background-color: orange;
+    }
+  }
+}
